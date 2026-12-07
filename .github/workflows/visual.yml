@@ -69,7 +69,7 @@ jobs:
         with:
           # Chromatic requires full git history for baseline resolution.
           fetch-depth: 0
-      - uses: moonrepo/setup-toolchain@261c62cb5b0f580c7be7c8cd0f023a2e96756095 # v0
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0
         with:
           auto-install: true
       # Chromatic is a framework consumer. Its .aihu transforms use the
@@ -80,7 +80,7 @@ jobs:
       - name: Build Storybook
         run: bun run --cwd apps/storybook build-storybook
       - name: Chromatic
-        uses: chromaui/action@c93e0bc3a63aa176e14a75b61a31847cbfdd341c # v1
+        uses: chromaui/action@2f0d984e54aea2fabf88b41e3e0da424af44ede6 # v18.16.0
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: apps/storybook/storybook-static
